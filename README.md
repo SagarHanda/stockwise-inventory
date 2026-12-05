@@ -1,8 +1,11 @@
 # StockWise
 
 A full-stack inventory workspace for managing a small catalog. Receive a delivery or issue stock from a product row and see inventory value, stock health and the restock queue update together.
+## 📸 Application Screenshot
 
-![StockWise inventory overview](docs/overview.png)
+### Inventory Overview
+
+![StockWise Dashboard](screenshots/overview.png)
 
 ## Run the demo in VS Code
 
