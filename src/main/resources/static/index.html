@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#183c33" />
+    <title>StockWise · Inventory workspace</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <aside>
+      <a class="brand" href="#overview"
+        ><span class="brand-mark">▧</span>StockWise</a
+      >
+      <nav aria-label="Workspace">
+        <a href="#overview"><i>◫</i>Overview</a
+        ><a href="#catalog"><i>▤</i>Product catalog</a
+        ><a href="#restock"><i>⚑</i>Restock queue</a>
+      </nav>
+      <div class="aside-foot"><span class="dot"></span>Inventory workspace</div>
+    </aside>
+    <main>
+      <header>
+        <span>Workspace <b>/</b> <strong id="crumb">Overview</strong></span
+        ><span class="date" id="date"></span>
+      </header>
+      <section class="page-head">
+        <div>
+          <h1 id="title">Inventory overview</h1>
+          <p id="subtitle">
+            A live snapshot of your products and stock levels.
+          </p>
+        </div>
+        <button class="primary" id="add">＋ Add product</button>
+      </section>
+      <div id="overview">
+        <section
+          class="metrics"
+          aria-label="Inventory totals"
+          id="metrics"
+        ></section>
+        <section class="insights">
+          <article class="mix">
+            <div class="panel-head">
+              <h2>Stock health</h2>
+              <span class="small">By product</span>
+            </div>
+            <div class="health-main">
+              <strong id="healthy">—</strong><span>in stock</span>
+            </div>
+            <div class="bar" id="bar"></div>
+            <div class="legend" id="legend"></div>
+          </article>
+          <article class="queue">
+            <div class="panel-head">
+              <h2>Restock priorities</h2>
+              <a href="#restock">View queue ↗</a>
+            </div>
+            <div id="priorities"></div>
+          </article>
+        </section>
+      </div>
+      <section class="catalog">
+        <div class="panel-head">
+          <h2 id="tableTitle">Product catalog</h2>
+          <button class="text-btn" id="refresh">↻ Refresh</button>
+        </div>
+        <div class="filters">
+          <label class="search"
+            ><span aria-hidden="true">⌕</span
+            ><input
+              id="search"
+              type="search"
+              placeholder="Search name or SKU"
+              aria-label="Search name or SKU" /></label
+          ><select id="category" aria-label="Filter by category">
+            <option value="">All categories</option></select
+          ><select id="status" aria-label="Filter by stock status">
+            <option value="">All stock levels</option>
+            <option>In stock</option>
+            <option>Low stock</option>
+            <option>Out of stock</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Category</th>
+                <th>On hand</th>
+                <th>Unit price</th>
+                <th>Status</th>
+                <th><span class="sr">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p id="empty" role="status"></p>
+        <footer>
+          <span id="count"></span>
+          <div>
+            <button id="prev" aria-label="Previous page">←</button>
+            <span id="page"></span>
+            <button id="next" aria-label="Next page">→</button>
+          </div>
+        </footer>
+      </section>
+    </main>
+    <dialog id="dialog">
+      <form id="form">
+        <div class="panel-head">
+          <h2 id="modalTitle"></h2>
+          <button type="button" id="close" aria-label="Close">×</button>
+        </div>
+        <div id="fields"></div>
+        <p id="formError" role="alert"></p>
+        <div class="modal-foot">
+          <button type="button" id="cancel">Cancel</button
+          ><button class="primary" id="save">Save product</button>
+        </div>
+      </form>
+    </dialog>
+    <div role="status" id="toast" hidden></div>
+  </body>
+</html>
